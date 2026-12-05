@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“나의 수업 철학을 풍성하게 채우는가?” — 교사 자가 점검</title>
+<meta name="description" content="AI·에듀테크 도입 전, 교사 개인 단위 자가 점검 · 질문 5개 · 약 1분">
+<meta property="og:type" content="website">
+<meta property="og:title" content="“나의 수업 철학을 풍성하게 채우는가?”">
+<meta property="og:description" content="AI·에듀테크 도입 전, 교사 개인 단위 자가 점검 · 질문 5개 · 약 1분">
+<meta property="og:image" content="og-image.png">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" href="assets/sumyeong-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F1E7;word-break:keep-all;overflow-wrap:anywhere}*{box-sizing:border-box}button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #141414;outline-offset:3px}a{color:#141414}a:hover{color:#555555}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.tile:hover{transform:translateY(-8px) rotate(-1.2deg)}.tile:hover .ic{animation:wig .6s ease}
+.pop{transition:transform .15s ease,background .2s,color .2s,border-color .2s}.pop:active{transform:scale(.94)}
+.fold{display:grid;transition:grid-template-rows .35s ease}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(30,26,20,.78);display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto;animation:fd .25s ease}
+.fade{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}.in0{animation:in0 .5s cubic-bezier(.2,.8,.2,1)}.in1{animation:in1 .5s cubic-bezier(.2,.8,.2,1)}
+.pin{animation:pin .6s cubic-bezier(.3,1.6,.5,1) backwards}.float{display:block;animation:flo 3.4s ease-in-out infinite}.ic{display:block}
+.mq{display:flex;gap:12px;width:max-content;animation:mq 32s linear infinite}.toast{animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes in0{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}@keyframes in1{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}
+@keyframes pin{from{opacity:0;transform:scale(.55) rotate(-8deg)}to{opacity:1;transform:none}}@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}}@keyframes mq{to{transform:translateX(-50%)}}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@media (max-width:1023px){.grid,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:minmax(0,1fr)}.pc{display:none!important}}
+@media (max-width:767px){.grid,.g2,.g4{grid-template-columns:minmax(0,1fr)}.dock{position:sticky;bottom:0;background:#F6F1E7;padding:12px 0 16px!important}.hero-t{font-size:40px!important}.big-t{font-size:34px!important}.kw{font-size:32px!important}.pad{padding:24px!important}}
+.overlay .dock{background:#F6F1E7;padding:16px!important;border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.25)}.calm *{animation:none!important;transition:none!important}.bub{animation:pin .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.jA{display:block;animation:jA .6s cubic-bezier(.3,1.6,.5,1)}.jB{display:block;animation:jB .6s cubic-bezier(.3,1.6,.5,1)}@keyframes jA{40%{transform:translateY(-22px) rotate(-12deg)}}@keyframes jB{40%{transform:translateY(-22px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>이 점검표는 자바스크립트를 켜야 볼 수 있어요.</noscript>
+<script type="module">
+import { html, render, Component } from './vendor/preact-htm.module.js';
+
+class Icon extends Component {
+  renderVals() {
+    const k = this.props.kind ?? 'compass';
+    return {
+      px: (this.props.size ?? 96) + 'px',
+      ink: this.props.ink ?? '#0B0B0B',
+      isCompass: k === 'compass', isEye: k === 'eye', isWheel: k === 'wheel',
+      isSprout: k === 'sprout', isUmbrella: k === 'umbrella', isChat: k === 'chat'
+    };
+  }
+  render() {
+    const v = this.renderVals();
+    return html`<div style="width: ${v.px}; height: ${v.px}; color: ${v.ink}; display: flex">
+${v.isCompass ? html`<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"></circle><path d="M31 17 L27 27 L17 31 L21 21 Z" fill="currentColor"></path></svg>` : null}
+${v.isEye ? html`<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24 C12 12 36 12 44 24 C36 36 12 36 4 24 Z"></path><circle cx="24" cy="24" r="6" fill="currentColor"></circle></svg>` : null}
+${v.isWheel ? html`<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"></circle><circle cx="24" cy="24" r="4.5" fill="currentColor"></circle><path d="M24 29 V43 M19.5 22 L5.5 19 M28.5 22 L42.5 19"></path></svg>` : null}
+${v.isSprout ? html`<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44 V24"></path><path d="M24 28 C24 18 17 13 7 13 C7 23 14 28 24 28 Z" fill="currentColor"></path><path d="M24 24 C24 15 30 9 41 9 C41 19 34 24 24 24 Z"></path><path d="M14 44 H34"></path></svg>` : null}
+${v.isUmbrella ? html`<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 25 A20 20 0 0 1 44 25 Z" fill="currentColor"></path><path d="M24 25 V39 A4 4 0 0 1 16 39"></path><path d="M24 5 V3"></path></svg>` : null}
+${v.isChat ? html`<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8 H39 A5 5 0 0 1 44 13 V29 A5 5 0 0 1 39 34 H23 L13 42 V34 H9 A5 5 0 0 1 4 29 V13 A5 5 0 0 1 9 8 Z"></path><circle cx="15" cy="21" r="2.5" fill="currentColor"></circle><circle cx="24" cy="21" r="2.5" fill="currentColor"></circle><circle cx="33" cy="21" r="2.5" fill="currentColor"></circle></svg>` : null}
+</div>`;
+  }
+}
+
+
+const ITEMS = [
+  { k: '나다운 수업', icon: 'compass', color: '#FF7A45', page: '15, 11', tags: ['목적', '교육 철학', '주도성 · 합목적성'],
+    q: '유행이 아닌 나의 수업 철학에 부합한 ‘가장 나다운 수업’이 가능한가',
+    src: ['수업의 중심에는 언제나 도구가 아닌 교사가 있어야 합니다.', '나의 수업 방식과 어울리는가?'] },
+  { k: '눈 맞추며 교감', icon: 'eye', color: '#C9B8FF', page: '15', tags: ['수업', '정서적 교감', '안전성'],
+    q: '기기 활용 중에도 학생들과 눈을 맞추며 정서적 교감이 가능한가',
+    src: ['기술이 주는 편리함 속에 교사의 교육 철학이 가려지지 않아야 하고, 학생과의 따뜻한 눈맞춤과 정서적 교감이 충분히 이어질 수 있는지 찬찬히 들여다봅니다.'] },
+  { k: '도구는 내가 이끈다', icon: 'wheel', color: '#F7C3DC', page: '15', tags: ['수업', '수업 주체성', '주도성'],
+    q: '도구의 기능에 의존하기보다, 설계한 수업의 목적에 맞게 도구를 주체적으로 활용하는가',
+    src: ['어떤 도구를 선택했느냐보다, 왜 이 도구를 선택했는지, 학생에게 어떤 경험을 만들어 주고 싶은지에 대한 교사 스스로의 질문이 살아 있는 한 그 도입은 이미 교육적입니다.'] },
+  { k: '작게, 부담 없이 시작', icon: 'sprout', color: '#F2EC6B', page: '15', tags: ['환경', '실행 용이성', '합목적성 · 안전성'],
+    q: '가입 절차가 안전하며, 수업의 일부분(동기유발, 정리 등)에서 부담 없이 활용해볼 수 있는가',
+    src: ['완벽한 준비를 기다리기보다, 작은 시도와 솔직한 성찰이 쌓이는 것이 더 중요합니다.'] },
+  { k: '돌발 상황엔 플랜 B', icon: 'umbrella', color: '#A8C5F7', page: '15', tags: ['환경', '실행 용이성', '합목적성 · 안전성'],
+    q: '기기 오류나 인터넷 끊김과 같은 돌발 상황에도 수업을 이어갈 대체 활동이 마련되어 있는가',
+    src: ['교사의 의도대로 수업을 이끌어갈 수 있는지, 예기치 못한 상황에서도 유연하게 대처할 수 있는 대체 활동 시나리오가 준비되어 있는지 함께 살펴봅니다.'] }
+];
+const N = ITEMS.length;
+const BUBS = ['나답게!', '눈 맞춤 반짝', '핸들은 내가 잡아요', '새싹이 쑥!', '우산 펼침 완료', '같이 이야기해요'];
+const QUOTES = [
+  { t: '수업의 중심에는 언제나 도구가 아닌 교사가 있어야 합니다.', p: '15' },
+  { t: '이것은 도구의 문제가 아닙니다. 어떻게, 어떤 목적으로 활용하느냐에 대한 고민이 도구보다 먼저 필요하다는 신호입니다.', p: '10' },
+  { t: '완벽한 준비를 기다리기보다, 작은 시도와 솔직한 성찰이 쌓이는 것이 더 중요합니다.', p: '15' },
+  { t: 'AI·에듀테크의 도입은 단 한 번의 결정으로 완성되지 않습니다.', p: '15' },
+  { t: '이 고민의 과정은 교사의 수업 전문성을 더욱 빛나게 하고, 수업을 풍성하게 채우는 시간이 될 것입니다.', p: '15' }
+];
+const TILES = ITEMS.map((it) => ({ k: it.k, icon: it.icon, color: it.color })).concat([{ k: '돌아보고 나누기', icon: 'chat', color: '#6CC39B' }]);
+
+class Main extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { calm: false, help: false, taps: {}, tapN: {}, q: 0, qflip: false, qPaused: false, screen: 'intro', introStep: 0, outroStep: 0, idx: 0, ans: {}, open: {}, mode: 'single', modal: null, copied: false, yesOpen: false, flip: false, dir: '48px' };
+  }
+  componentDidMount() {
+    if (typeof window !== 'undefined' && window.innerWidth >= 1024) this.setState({ mode: 'overview' });
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ calm: true, qPaused: true });
+    this.qi = setInterval(() => {
+      const st = this.state;
+      if (!st.qPaused && !st.calm && st.screen === 'intro' && st.introStep === 0) this.setState({ q: (st.q + 1) % QUOTES.length, qflip: !st.qflip });
+    }, 4000);
+  }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); clearInterval(this.qi); }
+  go(screen, extra) {
+    this.setState(Object.assign({ screen: screen, modal: null }, extra || {}));
+    if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
+  }
+  step(key, n) {
+    const cur = this.state[key];
+    const o = { flip: !this.state.flip, dir: n >= cur ? '48px' : '-48px' };
+    o[key] = n;
+    this.setState(o);
+    if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
+  }
+  tabs(labels, cur, go, colors) {
+    return labels.map((l, i) => {
+      const on = i === cur;
+      const c = colors ? colors[i] : '#141414';
+      return { label: l, sel: on ? 'true' : 'false', ti: on ? '0' : '-1', go: () => go(i),
+        bg: on ? c : 'transparent', fg: on ? (colors ? '#0B0B0B' : '#FFFFFF') : '#141414', bd: on ? c : (colors && this.state.ans[i] ? c : '#CFC8BA') };
+    });
+  }
+  focusIn(box, sel) {
+    setTimeout(() => { const b = box && box.querySelector(sel); if (b) b.focus(); }, 40);
+  }
+  tabKey(e, cur, n, go) {
+    const k = e.key;
+    let t = null;
+    if (k === 'ArrowRight') t = (cur + 1) % n;
+    else if (k === 'ArrowLeft') t = (cur - 1 + n) % n;
+    else if (k === 'Home') t = 0;
+    else if (k === 'End') t = n - 1;
+    if (t === null) return;
+    e.preventDefault();
+    const box = e.currentTarget;
+    go(t);
+    this.focusIn(box, '[aria-selected="true"]');
+  }
+  tapTile(i) {
+    const taps = Object.assign({}, this.state.taps); taps[i] = true;
+    const tapN = Object.assign({}, this.state.tapN); tapN[i] = (tapN[i] || 0) + 1;
+    this.setState({ taps: taps, tapN: tapN });
+  }
+  openModal(i, el) {
+    this.lastFocus = el || (typeof document !== 'undefined' ? document.activeElement : null);
+    this.setState({ modal: i });
+    if (typeof document !== 'undefined') this.focusIn(document, '[role="dialog"] button[aria-label="닫기"]');
+  }
+  closeModal() {
+    this.setState({ modal: null });
+    const el = this.lastFocus;
+    if (el && el.focus) setTimeout(() => el.focus(), 40);
+  }
+  setIdx(n) {
+    this.setState({ idx: n, flip: !this.state.flip, dir: n > this.state.idx ? '48px' : '-48px' });
+  }
+  answer(i, v, quiet) {
+    const ans = Object.assign({}, this.state.ans);
+    ans[i] = v;
+    const tapN = Object.assign({}, this.state.tapN); tapN['c' + i] = (tapN['c' + i] || 0) + 1;
+    this.setState({ ans: ans, tapN: tapN });
+    if (!quiet && this.state.modal === null && i < N - 1) {
+      clearTimeout(this.t);
+      this.t = setTimeout(() => {
+        const s = this.state;
+        if (s.screen === 'check' && s.modal === null && s.mode === 'single' && s.idx === i) this.setIdx(i + 1);
+      }, 300);
+    }
+  }
+  toggleOpen(i) {
+    const open = Object.assign({}, this.state.open);
+    open[i] = !open[i];
+    this.setState({ open: open });
+  }
+  goReview() {
+    const hasNot = ITEMS.some((_, i) => this.state.ans[i] === 'not');
+    this.go(hasNot ? 'review' : 'share', { outroStep: 0 });
+  }
+  share() {
+    const url = window.location.href;
+    if (navigator.share) { navigator.share({ title: '“나의 수업 철학을 풍성하게 채우는가?”', url: url }).catch(() => {}); return; }
+    const done = () => {
+      this.setState({ copied: true });
+      clearTimeout(this.t2);
+      this.t2 = setTimeout(() => this.setState({ copied: false }), 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => {});
+  }
+  card(i, forceOpen, order) {
+    const it = ITEMS[i];
+    const a = this.state.ans[i];
+    const open = forceOpen || !!this.state.open[i];
+    return {
+      k: it.k, q: it.q, icon: it.icon, color: it.color, n: i + 1,
+      delay: ((order ?? i) * 0.07) + 's',
+      tags: it.tags.map((t) => ({ t: t })),
+      lines: it.src.map((t) => ({ t: t })),
+      pageLabel: '가이드라인 ' + it.page + '쪽',
+      hasStatus: !!a, status: a === 'yes' ? '그렇다' : (a === 'not' ? '아직' : ''),
+      yesChecked: a === 'yes' ? 'true' : 'false', notChecked: a === 'not' ? 'true' : 'false',
+      yesBg: a === 'yes' ? '#141414' : 'transparent', yesFg: a === 'yes' ? '#FFFFFF' : '#141414', yesBorder: a === 'yes' ? '#141414' : '#BDB6A8',
+      notBg: a === 'not' ? '#C9B8FF' : 'transparent', notFg: a === 'not' ? '#0B0B0B' : '#141414', notBorder: a === 'not' ? '#C9B8FF' : '#BDB6A8',
+      expanded: open ? 'true' : 'false', rows: open ? '1fr' : '0fr', vis: open ? 'visible' : 'hidden',
+      toggleLabel: open ? '원문 접기' : '원문 보기', chev: open ? 'rotate(180deg)' : 'rotate(0deg)',
+      pickYes: () => this.answer(i, 'yes'), pickNot: () => this.answer(i, 'not'),
+      toggle: () => this.toggleOpen(i), openModal: (e) => this.openModal(i, e && e.currentTarget),
+      yesTi: a === 'not' ? '-1' : '0', notTi: a === 'not' ? '0' : '-1',
+      jump: a ? ((this.state.tapN['c' + i] || 0) % 2 ? 'jA' : 'jB') : 'ic',
+      react: a === 'yes' ? '좋아요, 그 마음 그대로!' : '괜찮아요, 천천히 살펴봐요',
+      radioKey: (e) => {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+        e.preventDefault();
+        const box = e.currentTarget;
+        this.answer(i, a === 'yes' ? 'not' : 'yes', true);
+        this.focusIn(box, '[aria-checked="true"]');
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const isCheck = s.screen === 'check';
+    const isModal = isCheck && s.mode === 'overview' && s.modal !== null;
+    const isSingle = isCheck && s.mode === 'single';
+    const curIdx = isModal ? s.modal : s.idx;
+    const notIdx = ITEMS.map((_, i) => i).filter((i) => s.ans[i] === 'not');
+    const yesIdx = ITEMS.map((_, i) => i).filter((i) => s.ans[i] === 'yes');
+    const IL = ['들어가며', '현장 이야기', '누구나 갖는 고민', '단위별 핵심 고민', '수업의 중심'];
+    const OL = ['돌아보고 나누기', '사전 진단', '도입 절차', '심의와 동의'];
+    const is = s.introStep, os = s.outroStep;
+    const goI = (n) => this.step('introStep', n), goO = (n) => this.step('outroStep', n);
+    return {
+      intro0: is === 0, intro1: is === 1, intro2: is === 2, intro3: is === 3, intro4: is === 4,
+      outro0: os === 0, outro1: os === 1, outro2: os === 2, outro3: os === 3,
+      slideAnim: s.flip ? 'in1' : 'in0',
+      quote: QUOTES[s.q], qAnim: s.qflip ? 'in1' : 'in0',
+      qDots: QUOTES.map((_, i) => ({ w: i === s.q ? '24px' : '8px', bg: i === s.q ? '#141414' : '#D6CFC0' })),
+      qPaused: s.qPaused, qPlaying: !s.qPaused, qBtnLabel: s.qPaused ? '문장 넘김 다시 시작' : '문장 넘김 멈춤',
+      qToggle: () => this.setState({ qPaused: !s.qPaused }),
+      iNext: () => goI(1),
+      iNav: { key: (e) => this.tabKey(e, is, IL.length, goI), aria: '안내 단계', show: is > 0, tabs: this.tabs(IL, is, goI), label: (is + 1) + ' / ' + IL.length,
+        skip: is < IL.length - 1, hasPrev: true, prev: () => goI(is - 1),
+        next: () => (is === IL.length - 1 ? this.go('check', { idx: 0 }) : goI(is + 1)),
+        nextLabel: is === IL.length - 1 ? '점검 시작' : '다음' },
+      oNav: { key: (e) => this.tabKey(e, os, OL.length, goO), aria: '마무리 단계', tabs: this.tabs(OL, os, goO), label: (os + 1) + ' / ' + OL.length,
+        skip: false, hasPrev: os > 0, prev: () => goO(os - 1),
+        next: () => (os === OL.length - 1 ? this.go('intro', { introStep: 0, outroStep: 0, ans: {}, open: {}, idx: 0, yesOpen: false, copied: false }) : goO(os + 1)),
+        nextLabel: os === OL.length - 1 ? '처음부터 다시' : '다음' },
+      cNav: { key: (e) => this.tabKey(e, s.idx, N, (n) => this.setIdx(n)), aria: '점검 질문', tabs: this.tabs(ITEMS.map((it) => it.k), s.idx, (n) => this.setIdx(n), ITEMS.map((it) => it.color)) },
+      isIntro: s.screen === 'intro', isCheck: isCheck, isReview: s.screen === 'review', isShare: s.screen === 'share',
+      isSingle: isSingle, isOverview: isCheck && s.mode === 'overview', isModal: isModal,
+      showCard: isSingle || isModal,
+      wrapClass: isModal ? 'overlay' : '', cardRole: isModal ? 'dialog' : 'group', ariaModal: isModal ? 'true' : 'false',
+      cardAnim: isModal ? 'pin' : (s.flip ? 'in1' : 'in0'), dx: s.dir,
+      topMax: s.mode === 'single' ? '680px' : '100%',
+      tiles: TILES.map((t, i) => Object.assign({ delay: (0.15 + i * 0.08) + 's', fdelay: (i * 0.45) + 's',
+        tap: () => this.tapTile(i), aria: t.k + ', 눌러 보기', bub: BUBS[i], showBub: !!s.taps[i],
+        jump: s.tapN[i] ? (s.tapN[i] % 2 ? 'jA' : 'jB') : 'ic' }, t)),
+      eggDone: Object.keys(s.taps).length === TILES.length, eggHint: Object.keys(s.taps).length < TILES.length,
+      rootClass: s.calm ? 'calm' : '', calmPressed: s.calm ? 'true' : 'false',
+      calmBg: s.calm ? '#141414' : 'transparent', calmFg: s.calm ? '#FFFFFF' : '#141414', calmBd: s.calm ? '#141414' : '#CFC8BA',
+      toggleCalm: () => this.setState({ calm: !s.calm, qPaused: !s.calm ? true : s.qPaused }),
+      help: s.help, helpExpanded: s.help ? 'true' : 'false', toggleHelp: () => this.setState({ help: !s.help }),
+      marquee: TILES.concat(TILES),
+      cards: ITEMS.map((_, i) => this.card(i, false)), cur: this.card(curIdx, false),
+      dots: ITEMS.map((it, i) => ({ w: i === s.idx ? '36px' : '12px', bg: s.ans[i] ? it.color : (i === s.idx ? '#FFFFFF' : '#3A3A3A') })),
+      stepLabel: (s.idx + 1) + ' / ' + N, progressText: N + '개 중 ' + (s.idx + 1) + '번째 질문',
+      nextLabel: s.idx === N - 1 ? '돌아보기' : '다음',
+      modeLabel: s.mode === 'single' ? '한눈에 보기' : '한 장씩 점검하기',
+      notCards: notIdx.map((i, o) => this.card(i, true, o)), yesCards: yesIdx.map((i) => this.card(i, false)),
+      hasYes: yesIdx.length > 0, yesOpen: s.yesOpen, yesExpanded: s.yesOpen ? 'true' : 'false',
+      yesLabel: '「그렇다」를 고른 질문 ' + yesIdx.length + '개', yesChev: s.yesOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+      copied: s.copied,
+      start: () => this.go('check', { idx: 0 }),
+      prev: () => (s.idx === 0 ? this.go('intro') : this.setIdx(s.idx - 1)),
+      next: () => (s.idx === N - 1 ? this.goReview() : this.setIdx(s.idx + 1)),
+      toggleMode: () => this.setState({ mode: s.mode === 'single' ? 'overview' : 'single', modal: null }),
+      closeModal: () => this.closeModal(),
+      onKey: (e) => { if (e.key === 'Escape' && isModal) this.closeModal(); },
+      goReview: () => this.goReview(),
+      toggleYes: () => this.setState({ yesOpen: !s.yesOpen }),
+      recheck: () => this.go('check', { idx: 0 }),
+      toShare: () => this.go('share', { outroStep: 0 }),
+      share: () => this.share(),
+      restart: () => this.go('intro', { introStep: 0, outroStep: 0, ans: {}, open: {}, idx: 0, yesOpen: false, copied: false })
+    };
+  }
+  render() {
+    const v = this.renderVals();
+    return html`<div class=${v.rootClass} style="min-height: 100vh; background: #F6F1E7; color: #141414; font-family: 'Noto Sans KR', system-ui, sans-serif; padding: 24px 20px 48px; overflow-x: hidden">
+<div style="max-width: 1160px; margin: 0 auto">
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 16px">
+<button class="pop" onClick=${v.toggleHelp} aria-expanded=${v.helpExpanded} aria-controls="kb-help" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #CFC8BA; background: transparent; color: #141414; font-size: 15px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>키보드 안내</button>
+<button class="pop" onClick=${v.toggleCalm} aria-pressed=${v.calmPressed} style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid ${v.calmBd}; background: ${v.calmBg}; color: ${v.calmFg}; font-size: 15px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"></path></svg>움직임 줄이기</button>
+${v.help ? html`
+<div id="kb-help" class="bub" role="note" style="position: absolute; top: 58px; right: 0; z-index: 15; width: min(360px, 100%); padding: 18px 20px; border-radius: 22px; background: #141414; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<span aria-hidden="true" style="position: absolute; top: -8px; right: 150px; width: 18px; height: 18px; background: #141414; transform: rotate(45deg)"></span>
+<strong style="font-size: 17px">키보드로도 모두 할 수 있어요</strong>
+<p style="margin: 0; font-size: 15px; line-height: 1.6"><b>Tab · Shift+Tab</b> 버튼 사이 이동</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6"><b>← →</b> 탭 넘기기, 그렇다/아직 바꾸기</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6"><b>Enter · Space</b> 누르기</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6"><b>Esc</b> 열린 창 닫기</p>
+</div>
+` : null}
+</div>
+
+
+${v.isIntro ? html`
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div role="tablist" aria-label=${v.iNav.aria} onKeyDown=${v.iNav.key} style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -2px">
+${(v.iNav.tabs || []).map((t) => html`<button class="pop" role="tab" aria-selected=${t.sel} tabIndex=${t.ti} onClick=${t.go} style="flex: none; height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid ${t.bd}; background: ${t.bg}; color: ${t.fg}; font-size: 17px; font-weight: 900; white-space: nowrap">${t.label}</button>`)}
+</div>
+<div class=${v.slideAnim} style="--dx: ${v.dx}; min-height: 600px; display: flex; flex-direction: column; justify-content: center">
+${v.intro0 ? html`
+<div style="display: flex; flex-direction: column; gap: 24px">
+<section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 40px">
+<div class="fade" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; background: #F2EC6B; color: #0B0B0B; font-size: 17px; font-weight: 900">교사 자가 점검</span>
+<h1 class="hero-t" style="margin: 0; font-size: 60px; line-height: 1.18; font-weight: 900; letter-spacing: -0.035em">“나의 수업 철학을 풍성하게 채우는가?”</h1>
+<div style="max-width: 600px; width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 24px; background: #FFFFFF">
+<p class=${v.qAnim} style="--dx: 0px; margin: 0; min-height: 106px; font-size: 22px; font-weight: 700; line-height: 1.6; color: #141414">${v.quote.t}</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="display: flex; gap: 6px" aria-hidden="true">${(v.qDots || []).map((d) => html`<span style="display: block; height: 8px; border-radius: 999px; width: ${d.w}; background: ${d.bg}; transition: width .35s ease"></span>`)}</div>
+<span style="font-size: 14px; color: #5E5E5E">가이드라인 ${v.quote.p}쪽</span>
+</div>
+<button class="pop" onClick=${v.qToggle} aria-label=${v.qBtnLabel} style="width: 44px; height: 44px; border-radius: 999px; border: 2px solid #CFC8BA; background: transparent; color: #141414; display: flex; align-items: center; justify-content: center">
+${v.qPaused ? html`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>` : null}
+${v.qPlaying ? html`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>` : null}
+</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<button class="pop" onClick=${v.iNext} style="display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 34px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 20px; font-weight: 900">시작하기
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<span style="font-size: 17px; color: #555555">질문 5개 · 약 1분</span>
+<button class="pop" onClick=${v.start} style="min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: #141414; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">바로 점검하기</button>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+${(v.tiles || []).map((t) => html`
+<button class="pin tile" onClick=${t.tap} aria-label=${t.aria} style="animation-delay: ${t.delay}; position: relative; aspect-ratio: 1 / 1; border: 0; border-radius: 28px; padding: 18px; background: ${t.color}; color: #0B0B0B; text-align: left; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 22px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em">${t.k}</span>
+<span class="float" style="animation-delay: ${t.fdelay}"><span class=${t.jump}><${Icon} kind=${t.icon} size="60" /></span></span>
+${t.showBub ? html`<span class="bub" aria-hidden="true" style="position: absolute; right: 10px; bottom: 18px; padding: 8px 12px; border-radius: 16px; background: #FFFFFF; color: #141414; font-size: 14px; font-weight: 900; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.12)">${t.bub}</span>` : null}
+</button>
+`)}
+</div>
+<div aria-live="polite" style="min-height: 0">
+${v.eggDone ? html`
+<div class="bub" style="position: relative; padding: 16px 20px; border-radius: 22px; background: #141414; color: #FFFFFF; font-size: 17px; font-weight: 700; line-height: 1.6">
+<span aria-hidden="true" style="position: absolute; top: -8px; left: 40px; width: 18px; height: 18px; background: #141414; transform: rotate(45deg)"></span>
+여섯 가지를 모두 깨웠어요! 이제 천천히 점검해 볼까요?
+</div>
+` : null}
+${v.eggHint ? html`<p style="margin: 0; font-size: 14px; color: #5E5E5E">타일을 눌러 보세요. 숨은 말이 있어요.</p>` : null}
+</div>
+</div>
+</section>
+
+<div style="margin: 0 -20px; overflow: hidden; border-block: 1px solid #E2DBCD; padding: 16px 0" aria-hidden="true">
+<div class="mq">
+${(v.marquee || []).map((m) => html`
+<span style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 14px; border-radius: 999px; background: ${m.color}; color: #0B0B0B; font-size: 20px; font-weight: 900; white-space: nowrap"><${Icon} kind=${m.icon} size="30" />${m.k}</span>
+`)}
+</div>
+</div>
+
+</div>
+` : null}
+${v.intro1 ? html`
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">현장에서 마주한 우리들의 이야기</h2>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #BDB6A8; color: #555555; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">가이드라인 10쪽</span>
+</div>
+<div class="grid">
+<article class="tile" style="border-radius: 28px; padding: 28px; background: #FF7A45; color: #0B0B0B; display: flex; flex-direction: column; gap: 18px; min-height: 300px">
+<span style="align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center">직접 하기 싫어함</span>
+<div style="position: relative; padding: 18px 20px; border-radius: 22px; background: #FFFFFF"><p style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45; letter-spacing: -0.02em">“이 앱 쓰면 금방 끝나는데, 굳이 직접 해야 해요?“</p><span aria-hidden="true" style="position: absolute; left: 32px; bottom: -8px; width: 18px; height: 18px; background: #FFFFFF; transform: rotate(45deg)"></span></div>
+<p style="margin: auto 0 0; font-size: 18px; line-height: 1.7">스스로 탐구하기 전에 도구의 편리함을 먼저 찾는 습관</p>
+</article>
+<article class="tile" style="border-radius: 28px; padding: 28px; background: #C9B8FF; color: #0B0B0B; display: flex; flex-direction: column; gap: 18px; min-height: 300px">
+<span style="align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center">결과물 설명 못 함</span>
+<div style="position: relative; padding: 18px 20px; border-radius: 22px; background: #FFFFFF"><p style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45; letter-spacing: -0.02em">“결과물 정말 멋진데? 어떻게 만든 거니?”</p><span aria-hidden="true" style="position: absolute; left: 32px; bottom: -8px; width: 18px; height: 18px; background: #FFFFFF; transform: rotate(45deg)"></span></div>
+<p style="margin: auto 0 0; font-size: 18px; line-height: 1.7">제출한 결과물에 대해 제대로 설명하지 못하는 학생들</p>
+</article>
+<article class="tile" style="border-radius: 28px; padding: 28px; background: #F7C3DC; color: #0B0B0B; display: flex; flex-direction: column; gap: 18px; min-height: 300px">
+<span style="align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center">고민 없이 AI에 질문</span>
+<div style="position: relative; padding: 18px 20px; border-radius: 22px; background: #FFFFFF"><p style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45; letter-spacing: -0.02em">“그냥 AI한테 물어보면 안돼요?”</p><span aria-hidden="true" style="position: absolute; left: 32px; bottom: -8px; width: 18px; height: 18px; background: #FFFFFF; transform: rotate(45deg)"></span></div>
+<p style="margin: auto 0 0; font-size: 18px; line-height: 1.7">빠르게 답을 내놓는 도구에 익숙해져, 배움의 핵심인 ‘시행착오’와 ‘고민의 시간’을 건너뛰려는 모습들</p>
+</article>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 28px; border-radius: 28px; border: 2px solid #141414">
+<span style="font-size: 30px; font-weight: 900; color: #141414; letter-spacing: -0.02em">도구보다 목적이 먼저</span>
+<p style="flex: 1 1 480px; margin: 0; font-size: 19px; line-height: 1.8; color: #2B2B2B">교실에서 흔히 마주하는 이런 순간들, 결코 낯설지 않을 것입니다. 이것은 도구의 문제가 아닙니다. 어떻게, 어떤 목적으로 활용하느냐에 대한 고민이 도구보다 먼저 필요하다는 신호입니다.</p>
+</div>
+</section>
+
+` : null}
+${v.intro2 ? html`
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">도입 앞에서 누구나 갖는 고민</h2>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #BDB6A8; color: #555555; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">가이드라인 11쪽</span>
+</div>
+<p style="margin: 0; max-width: 820px; font-size: 19px; line-height: 1.8; color: #2B2B2B">새로운 도구를 수업에 도입하려 할 때, 많은 교사들이 비슷한 고민을 마주합니다. 이 고민들은 지극히 자연스럽고, 오히려 교육자로서의 책임감에서 비롯된 것입니다.</p>
+<div class="g4">
+<div class="tile" style="border-radius: 24px; padding: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 17px; font-weight: 900; color: #FF7A45">사고를 돕는지</span><span style="font-size: 20px; font-weight: 700; line-height: 1.55">이 도구가 학생의 더 깊은 사고를 돕는가, 사고를 대체하는가?</span></div>
+<div class="tile" style="border-radius: 24px; padding: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 17px; font-weight: 900; color: #C9B8FF">개인정보·안전</span><span style="font-size: 20px; font-weight: 700; line-height: 1.55">학생의 개인정보와 안전이 보호되는가?</span></div>
+<div class="tile" style="border-radius: 24px; padding: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 17px; font-weight: 900; color: #0B0B0B">수준·목표에 맞는지</span><span style="font-size: 20px; font-weight: 700; line-height: 1.55">우리 학년 학생들의 수준과 수업 목표에 적합한가?</span></div>
+<div class="tile" style="border-radius: 24px; padding: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 17px; font-weight: 900; color: #141414">내 수업과 맞는지</span><span style="font-size: 20px; font-weight: 700; line-height: 1.55">나의 수업 방식과 어울리는가?</span></div>
+</div>
+<p style="margin: 0; max-width: 820px; font-size: 19px; line-height: 1.8; color: #555555">이러한 고민들은 단순히 도구를 잘 고르기 위한 것이 아닙니다. 새로운 도구가 교실 안으로 들어올 때 교육의 본질을 지키기 위한 교사로서의 자연스러운 고민입니다.</p>
+</section>
+
+` : null}
+${v.intro3 ? html`
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">단위별 핵심 고민</h2>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #BDB6A8; color: #555555; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">가이드라인 12쪽</span>
+</div>
+<div class="grid">
+<article style="border-radius: 28px; padding: 28px; background: #A8C5F7; color: #0B0B0B; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span style="font-size: 18px; font-weight: 900; color: #0B0B0B">학교 (공동체 & 제도)</span>
+<p style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45">우리 학교의 교육 문화는 디지털과 함께 진화하고 있는가?</p>
+</article>
+<article style="border-radius: 28px; padding: 28px; background: #F7C3DC; color: #0B0B0B; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span style="font-size: 18px; font-weight: 900; color: #0B0B0B">학년/교과 (교육과정 & 협력)</span>
+<p style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45">학생들의 배움을 깊게 하는가?</p>
+</article>
+<article class="tile" style="border-radius: 28px; padding: 28px; background: #F2EC6B; color: #0B0B0B; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 18px; font-weight: 900">교사 개인 (수업 설계 & 확장)</span><span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #0B0B0B; color: #F2EC6B; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; white-space: nowrap">지금 점검</span></span>
+<p style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.45">나의 수업 철학을 풍성하게 채우는가?</p>
+<span class="float" style="margin-top: auto"><${Icon} kind="compass" size="56" /></span>
+</article>
+</div>
+</section>
+
+` : null}
+${v.intro4 ? html`
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 44px; border-radius: 36px; background: #FFFFFF">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 999px; background: #FF7A45; color: #0B0B0B; font-size: 16px; font-weight: 900; display: inline-flex; align-items: center">수업의 중심은 교사</span>
+<p style="margin: 0; font-size: 20px; line-height: 1.85; color: #2B2B2B">수업의 중심에는 언제나 도구가 아닌 교사가 있어야 합니다. 기술이 주는 편리함 속에 교사의 교육 철학이 가려지지 않아야 하고, 학생과의 따뜻한 눈맞춤과 정서적 교감이 충분히 이어질 수 있는지 찬찬히 들여다봅니다. 교사의 의도대로 수업을 이끌어갈 수 있는지, 예기치 못한 상황에서도 유연하게 대처할 수 있는 대체 활동 시나리오가 준비되어 있는지 함께 살펴봅니다. 이 고민의 과정은 교사의 수업 전문성을 더욱 빛나게 하고, 수업을 풍성하게 채우는 시간이 될 것입니다.</p>
+<span style="font-size: 14px; color: #5E5E5E">가이드라인 15쪽</span>
+</div>
+
+</section>
+
+` : null}
+</div>
+${v.iNav.show ? html`
+<nav aria-label=${v.iNav.aria} style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-size: 17px; font-weight: 700; color: #555555">${v.iNav.label}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+${v.iNav.skip ? html`<button class="pop" onClick=${v.start} style="height: 56px; padding: 0 18px; border: 0; background: transparent; color: #141414; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">건너뛰기</button>` : null}
+${v.iNav.hasPrev ? html`<button class="pop" onClick=${v.iNav.prev} style="height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: #FFFFFF; color: #141414; font-size: 17px; font-weight: 700">이전</button>` : null}
+<button class="pop" onClick=${v.iNav.next} style="display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 18px; font-weight: 900">${v.iNav.nextLabel}
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</nav>
+` : null}
+<p style="margin: 0; padding-top: 20px; border-top: 1px solid #E2DBCD; font-size: 14px; line-height: 1.7; color: #5E5E5E">응답은 저장되지 않습니다</p>
+</div>
+` : null}
+
+
+${v.isCheck ? html`
+<section class="fade" style="display: flex; flex-direction: column; gap: 24px; padding-top: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: ${v.topMax}; width: 100%; margin: 0 auto">
+${v.isSingle ? html`
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; width: 100%">
+<div role="tablist" aria-label=${v.cNav.aria} onKeyDown=${v.cNav.key} style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -2px">
+${(v.cNav.tabs || []).map((t) => html`<button class="pop" role="tab" aria-selected=${t.sel} tabIndex=${t.ti} onClick=${t.go} style="flex: none; height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid ${t.bd}; background: ${t.bg}; color: ${t.fg}; font-size: 17px; font-weight: 900; white-space: nowrap">${t.label}</button>`)}
+</div>
+<span class="sr" aria-live="polite">${v.progressText}</span>
+</div>
+` : null}
+${v.isOverview ? html`
+<h1 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">한눈에 보기</h1>
+` : null}
+<button class="pc pop" onClick=${v.toggleMode} style="height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #BDB6A8; background: transparent; color: #141414; font-size: 16px; font-weight: 700">${v.modeLabel}</button>
+</div>
+
+${v.isOverview ? html`
+<div class="grid">
+${(v.cards || []).map((c) => html`
+<button class="tile pin" onClick=${c.openModal} style="animation-delay: ${c.delay}; min-height: 360px; border: 0; border-radius: 32px; padding: 28px; background: ${c.color}; color: #0B0B0B; text-align: left; display: flex; flex-direction: column; gap: 16px">
+<span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 100%">
+<span class="ic"><${Icon} kind=${c.icon} size="80" /></span>
+${c.hasStatus ? html`<span style="flex: none; height: 34px; padding: 0 14px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center">${c.status}</span>` : null}
+</span>
+<span style="font-size: 32px; font-weight: 900; line-height: 1.2; letter-spacing: -0.03em">${c.k}</span>
+<span style="font-size: 18px; font-weight: 500; line-height: 1.6">${c.q}</span>
+<span style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px">
+${(c.tags || []).map((g) => html`<span style="height: 28px; padding: 0 11px; border-radius: 999px; border: 1.5px solid #0B0B0B; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center">${g.t}</span>`)}
+</span>
+</button>
+`)}
+<button class="tile pin" onClick=${v.toShare} style="animation-delay: .35s; min-height: 360px; border: 0; border-radius: 32px; padding: 28px; background: #6CC39B; color: #0B0B0B; text-align: left; display: flex; flex-direction: column; gap: 16px">
+<span class="ic"><${Icon} kind="chat" size="80" /></span>
+<span style="font-size: 32px; font-weight: 900; line-height: 1.2; letter-spacing: -0.03em">돌아보고 나누기</span>
+<span style="font-size: 18px; font-weight: 500; line-height: 1.6">AI·에듀테크의 도입은 단 한 번의 결정으로 완성되지 않습니다.</span>
+</button>
+</div>
+<div style="display: flex; justify-content: flex-end">
+<button class="pop" onClick=${v.goReview} style="height: 60px; padding: 0 30px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 18px; font-weight: 900">돌아보기</button>
+</div>
+` : null}
+
+${v.showCard ? html`
+<div class=${v.wrapClass} role=${v.cardRole} aria-modal=${v.ariaModal} aria-label=${v.cur.k} onKeyDown=${v.onKey}>
+<div class=${v.cardAnim} style="--dx: ${v.dx}; width: 100%; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<article class="pad" style="background: ${v.cur.color}; color: #0B0B0B; border-radius: 36px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<span style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<span class="float"><span class=${v.cur.jump}><${Icon} kind=${v.cur.icon} size="96" /></span></span>
+${v.cur.hasStatus ? html`<span class="bub" style="position: relative; padding: 12px 16px; border-radius: 18px; background: #FFFFFF; color: #141414; font-size: 16px; font-weight: 900"><span aria-hidden="true" style="position: absolute; left: -7px; top: 50%; margin-top: -8px; width: 16px; height: 16px; background: #FFFFFF; transform: rotate(45deg)"></span>${v.cur.react}</span>` : null}
+</span>
+${v.isModal ? html`
+<button class="pop" onClick=${v.closeModal} aria-label="닫기" style="width: 52px; height: 52px; border-radius: 999px; border: 0; background: #0B0B0B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+` : null}
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+${(v.cur.tags || []).map((g) => html`<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">${g.t}</span>`)}
+</div>
+<h2 class="kw" style="margin: 0; font-size: 42px; font-weight: 900; line-height: 1.2; letter-spacing: -0.03em">${v.cur.k}</h2>
+<p style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.55">${v.cur.q}</p>
+<div>
+<button class="pop" onClick=${v.cur.toggle} aria-expanded=${v.cur.expanded} aria-controls="src-panel" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B0B0B; background: transparent; color: #0B0B0B; font-size: 17px; font-weight: 900">${v.cur.toggleLabel}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: ${v.cur.chev}; transition: transform .3s ease"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="fold" style="grid-template-rows: ${v.cur.rows}">
+<div id="src-panel" style="overflow: hidden; min-height: 0; visibility: ${v.cur.vis}">
+<div style="margin-top: 14px; padding: 22px; border-radius: 22px; background: rgba(255,255,255,.6); display: flex; flex-direction: column; gap: 12px">
+${(v.cur.lines || []).map((l) => html`<p style="margin: 0; font-size: 18px; line-height: 1.85">${l.t}</p>`)}
+<span style="align-self: flex-start; height: 30px; padding: 0 12px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">${v.cur.pageLabel}</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<div class="dock" style="display: flex; flex-direction: column; gap: 12px">
+<div role="radiogroup" aria-label="이 질문에 대한 나의 응답" onKeyDown=${v.cur.radioKey} style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button class="pop" role="radio" aria-checked=${v.cur.yesChecked} tabIndex=${v.cur.yesTi} onClick=${v.cur.pickYes} style="height: 64px; border-radius: 999px; border: 2px solid ${v.cur.yesBorder}; background: ${v.cur.yesBg}; color: ${v.cur.yesFg}; font-size: 20px; font-weight: 900">그렇다</button>
+<button class="pop" role="radio" aria-checked=${v.cur.notChecked} tabIndex=${v.cur.notTi} onClick=${v.cur.pickNot} style="height: 64px; border-radius: 999px; border: 2px solid ${v.cur.notBorder}; background: ${v.cur.notBg}; color: ${v.cur.notFg}; font-size: 20px; font-weight: 900">아직</button>
+</div>
+${v.isSingle ? html`
+<div style="display: flex; justify-content: space-between; gap: 12px">
+<button class="pop" onClick=${v.prev} style="height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FFFFFF; color: #141414; font-size: 17px; font-weight: 700">이전</button>
+<button class="pop" onClick=${v.next} style="height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 17px; font-weight: 900">${v.nextLabel}</button>
+</div>
+` : null}
+${v.isModal ? html`
+<button class="pop" onClick=${v.closeModal} style="height: 52px; border: 0; border-radius: 999px; background: #FFFFFF; color: #141414; font-size: 17px; font-weight: 700">닫기</button>
+` : null}
+</div>
+</div>
+</div>
+` : null}
+</section>
+` : null}
+
+
+${v.isReview ? html`
+<section class="fade" style="display: flex; flex-direction: column; gap: 28px; padding-top: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="big-t" style="margin: 0; font-size: 52px; font-weight: 900; letter-spacing: -0.03em">돌아보기</h1>
+<p style="margin: 0; font-size: 19px; color: #555555">「아직」을 고른 질문이에요</p>
+</div>
+<div class="g2">
+${(v.notCards || []).map((c) => html`
+<article class="pad pin" style="animation-delay: ${c.delay}; background: ${c.color}; color: #0B0B0B; border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<span class="float"><${Icon} kind=${c.icon} size="72" /></span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">${(c.tags || []).map((g) => html`<span style="height: 28px; padding: 0 11px; border-radius: 999px; border: 1.5px solid #0B0B0B; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center">${g.t}</span>`)}</div>
+<h2 class="kw" style="margin: 0; font-size: 34px; font-weight: 900; line-height: 1.2; letter-spacing: -0.03em">${c.k}</h2>
+<p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.55">${c.q}</p>
+<div style="padding: 22px; border-radius: 22px; background: rgba(255,255,255,.6); display: flex; flex-direction: column; gap: 12px">
+${(c.lines || []).map((l) => html`<p style="margin: 0; font-size: 18px; line-height: 1.85">${l.t}</p>`)}
+<span style="align-self: flex-start; height: 30px; padding: 0 12px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">${c.pageLabel}</span>
+</div>
+</article>
+`)}
+</div>
+${v.hasYes ? html`
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button class="pop" onClick=${v.toggleYes} aria-expanded=${v.yesExpanded} style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #BDB6A8; background: transparent; color: #141414; font-size: 17px; font-weight: 700">${v.yesLabel}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: ${v.yesChev}; transition: transform .3s ease"><path d="M6 9l6 6 6-6"></path></svg></button>
+${v.yesOpen ? html`
+<div class="fade" style="display: flex; flex-direction: column; gap: 8px">
+${(v.yesCards || []).map((c) => html`
+<div style="display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 22px; background: #FFFFFF">
+<span style="flex: none; width: 60px; height: 60px; border-radius: 18px; background: ${c.color}; display: flex; align-items: center; justify-content: center"><${Icon} kind=${c.icon} size="36" /></span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><strong style="font-size: 19px">${c.k}</strong><span style="font-size: 16px; line-height: 1.6; color: #555555">${c.q}</span></span>
+</div>
+`)}
+</div>
+` : null}
+</div>
+` : null}
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+<button class="pop" onClick=${v.recheck} style="height: 60px; padding: 0 26px; border-radius: 999px; border: 2px solid #BDB6A8; background: transparent; color: #141414; font-size: 18px; font-weight: 700">다시 점검하기</button>
+<button class="pop" onClick=${v.toShare} style="height: 60px; padding: 0 30px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 18px; font-weight: 900">마무리로</button>
+</div>
+</section>
+` : null}
+
+
+${v.isShare ? html`
+<div style="display: flex; flex-direction: column; gap: 28px; padding-top: 8px">
+<div role="tablist" aria-label=${v.oNav.aria} onKeyDown=${v.oNav.key} style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -2px">
+${(v.oNav.tabs || []).map((t) => html`<button class="pop" role="tab" aria-selected=${t.sel} tabIndex=${t.ti} onClick=${t.go} style="flex: none; height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid ${t.bd}; background: ${t.bg}; color: ${t.fg}; font-size: 17px; font-weight: 900; white-space: nowrap">${t.label}</button>`)}
+</div>
+<div class=${v.slideAnim} style="--dx: ${v.dx}; min-height: 600px; display: flex; flex-direction: column; justify-content: center">
+${v.outro0 ? html`
+<section class="fade" style="display: flex; flex-direction: column; gap: 20px; max-width: 820px; width: 100%; margin: 0 auto">
+<article class="pad" style="background: #6CC39B; color: #0B0B0B; border-radius: 40px; padding: 48px; display: flex; flex-direction: column; gap: 22px">
+<span class="float"><${Icon} kind="chat" size="96" /></span>
+<h1 class="big-t" style="margin: 0; font-size: 54px; font-weight: 900; line-height: 1.15; letter-spacing: -0.035em">돌아보고 나누기</h1>
+<p style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.5">AI·에듀테크의 도입은 단 한 번의 결정으로 완성되지 않습니다.</p>
+<div style="padding: 26px; border-radius: 24px; background: rgba(255,255,255,.6); display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 19px; line-height: 1.85">작은 시도에서 시작해 수업 현장에서 장단점을 세밀히 점검하고, 동료 교사와 경험을 나누는 성찰의 과정이 반복될 때 비로소 우리 학교만의 건강한 활용 문화가 뿌리 내릴 수 있습니다.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.85">이 고민의 과정은 교사의 수업 전문성을 더욱 빛나게 하고, 수업을 풍성하게 채우는 시간이 될 것입니다.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.85">본 가이드라인이 그 첫걸음을 내딛고, 동료 교사와 함께 길을 넓혀 나가는 데 작은 도움이 되기를 바랍니다.</p>
+<span style="align-self: flex-start; height: 30px; padding: 0 12px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">가이드라인 15쪽</span>
+</div>
+</article>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button class="pop" onClick=${v.share} style="flex: 1 1 280px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 64px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 19px; font-weight: 900">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"></path></svg>동료에게 링크 보내기</button>
+<button class="pop" onClick=${v.restart} style="flex: 1 1 200px; height: 64px; border-radius: 999px; border: 2px solid #BDB6A8; background: transparent; color: #141414; font-size: 19px; font-weight: 700">처음부터 다시</button>
+</div>
+
+</section>
+
+` : null}
+${v.outro1 ? html`
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">사전 진단에서 함께 볼 것</h2>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #BDB6A8; color: #555555; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">가이드라인 17쪽</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 28px; border-radius: 28px; border: 2px solid #141414">
+<span style="font-size: 26px; font-weight: 900; color: #141414; letter-spacing: -0.02em">의무 아님, 권장 절차</span>
+<p style="flex: 1 1 520px; margin: 0; font-size: 18px; line-height: 1.85; color: #2B2B2B">학습지원 소프트웨어 선정을 위한 공식 심의에 앞서, 교육적 관점에서 도구의 활용 가치를 선제적으로 점검하는 단계입니다. 이는 법적 의무 사항은 아니나, 무분별한 에듀테크 도입을 지양하고 학교 구성원 간의 교육적 공감대를 형성하여 향후 행정 절차를 원활하게 추진하기 위해 서울시교육청에서 적극 권장하는 절차입니다. 학교, 학년·교과, 교사 개인 등 각 주체별로 세부 판단 기준을 활용하여 자율적으로 사전 진단을 진행합니다.</p>
+</div>
+<div class="g2">
+<article class="tile" style="border-radius: 28px; padding: 28px; background: #FF7A45; color: #0B0B0B; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center">교사 개인 · 철학·부담</span>
+<p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.6">교사의 교수·학습 철학과 부합하며, 수업 도입 및 운영에 따른 기술적·행정적 부담이 적절한 수준인가?</p>
+</article>
+<article class="tile" style="border-radius: 28px; padding: 28px; background: #C9B8FF; color: #0B0B0B; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 999px; background: #0B0B0B; color: #FFFFFF; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center">교사 개인 · 환각·편향 대비</span>
+<p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.6">생성형 AI의 환각 현상(Hallucination), 편향성 등 기술적 한계를 명확히 인지하고, 이를 보완할 교수·학습 계획이 수립되어 있는가?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">(※ 4. 생성형 AI의 안전한 도입 가이드 30쪽 참조)</p>
+</article>
+</div>
+</section>
+
+` : null}
+${v.outro2 ? html`
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">단계별 도입 절차</h2>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #BDB6A8; color: #555555; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center">가이드라인 16쪽</span>
+</div>
+<p style="margin: 0; max-width: 860px; font-size: 18px; line-height: 1.85; color: #2B2B2B">AI·에듀테크 도입은 좋은 도구를 고르는 것에서 끝나지 않습니다. 교육적으로 타당한지 먼저 살피고, 그 위에 필요한 절차를 차근차근 밟아가는 과정이 함께 필요합니다.</p>
+<div class="g5">
+<div class="pin" style="animation-delay: .05s; border-radius: 24px; padding: 22px; background: #F2EC6B; color: #0B0B0B; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 900">사전 단계</span>
+<span style="font-size: 18px; font-weight: 900; line-height: 1.45">AI·에듀테크 도입 가이드 (서울시교육청 권장)</span>
+<span style="font-size: 15px; line-height: 1.6">${'<'}교육적 활용을 위한 도입 타당성 사전 진단${'>'}</span>
+</div>
+<div class="pin" style="animation-delay: .15s; border-radius: 24px; padding: 22px; background: #FF7A45; color: #0B0B0B; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 900">1 단계</span>
+<span style="font-size: 20px; font-weight: 900; line-height: 1.45">의견수렴 및 검토</span>
+</div>
+<div class="pin" style="animation-delay: .25s; border-radius: 24px; padding: 22px; background: #C9B8FF; color: #0B0B0B; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 900">2 단계</span>
+<span style="font-size: 20px; font-weight: 900; line-height: 1.45">기준 충족 여부 확인</span>
+</div>
+<div class="pin" style="animation-delay: .35s; border-radius: 24px; padding: 22px; background: #F7C3DC; color: #0B0B0B; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 900">3 단계</span>
+<span style="padding: 12px; border-radius: 14px; background: rgba(255,255,255,.6); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; line-height: 1.5">(심의 대상인 학습지원 소프트웨어 해당함)</span><strong style="font-size: 17px">학교운영위원회 심의</strong></span>
+<span style="padding: 12px; border-radius: 14px; background: rgba(255,255,255,.6); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; line-height: 1.5">(심의 대상인 학습지원 소프트웨어 해당 없음)</span><strong style="font-size: 17px">바로 확정</strong></span>
+</div>
+<div class="pin" style="animation-delay: .45s; border-radius: 24px; padding: 22px; background: #6CC39B; color: #0B0B0B; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 900">4 단계</span>
+<span style="font-size: 17px; font-weight: 900; line-height: 1.5">도입 확정 및 (개인정보 수반 시) 개인정보 처리(수집·이용·제3자 제공) 사전 동의 반드시 받기</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5E5E5E">※ 교육부 학습지원 소프트웨어 교육자료 선정을 위한 학교운영위원회 심의 과정을 재구성하였으며, 추후 변경될 수 있음.</p>
+</section>
+` : null}
+${v.outro3 ? html`
+<section style="display: flex; flex-direction: column; gap: 24px; max-width: 900px; width: 100%; margin: 0 auto">
+<h2 class="big-t" style="margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -0.03em">심의와 동의는 별개</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 28px; border-radius: 28px; background: #FFFFFF; padding: 36px">
+<span style="display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: #A8C5F7; color: #0B0B0B; font-size: 16px; font-weight: 900">Tip! 꼭 확인하세요!</span>
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 21px; font-weight: 900; line-height: 1.55">학습지원 소프트웨어 심의 절차와 개인정보동의 절차는 별개의 과정입니다.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2B2B2B">심의를 통과했거나 심의 대상이 아닌 도구라 하더라도, 개인정보를 수집·이용한다면 반드시 관련 법령에 따른 동의 절차를 거쳐야 합니다.</p>
+<span style="font-size: 14px; color: #5E5E5E">가이드라인 19쪽</span>
+</div>
+</div>
+</section>
+` : null}
+</div>
+<nav aria-label=${v.oNav.aria} style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-size: 17px; font-weight: 700; color: #555555">${v.oNav.label}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+${v.oNav.skip ? html`<button class="pop" onClick=${v.start} style="height: 56px; padding: 0 18px; border: 0; background: transparent; color: #141414; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px">건너뛰기</button>` : null}
+${v.oNav.hasPrev ? html`<button class="pop" onClick=${v.oNav.prev} style="height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: #FFFFFF; color: #141414; font-size: 17px; font-weight: 700">이전</button>` : null}
+<button class="pop" onClick=${v.oNav.next} style="display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: #141414; color: #FFFFFF; font-size: 18px; font-weight: 900">${v.oNav.nextLabel}
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</nav>
+<div role="status" aria-live="polite" style="min-height: 28px; text-align: center">
+${v.copied ? html`<span class="toast" style="display: inline-block; font-size: 17px; font-weight: 900; color: #141414">링크를 복사했어요</span>` : null}
+</div>
+</div>
+` : null}
+
+<footer style="margin: 72px -20px -48px; background: #FFFFFF; color: #141414; border-top: 1px solid #E2DBCD">
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 20px 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 16px; line-height: 1.7"><strong style="display: inline-block; margin-right: 10px; padding: 0 10px; border-radius: 999px; background: #F2EC6B; color: #0B0B0B; font-size: 14px; line-height: 28px">내용 출처</strong>「AI·에듀테크 공교육 도입 및 활용 가이드라인(교사용) v1.0」(서울특별시교육청) 2단원 p.10~19</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7"><strong style="display: inline-block; margin-right: 10px; padding: 0 10px; border-radius: 999px; background: #F2EC6B; color: #0B0B0B; font-size: 14px; line-height: 28px">AI 활용 표기</strong>화면 디자인과 코드는 생성형 AI(Claude)로 만들고 교사가 검토했어요. 가이드 문장은 원문 그대로 옮겼어요.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7"><strong style="display: inline-block; margin-right: 10px; padding: 0 10px; border-radius: 999px; background: #F2EC6B; color: #0B0B0B; font-size: 14px; line-height: 28px">만든 사람</strong>수명중학교 김성현 선생님</p>
+</div>
+<div style="max-width: 1160px; margin: 24px auto 0; padding: 24px 20px 40px; border-top: 1px solid #E2DBCD; display: flex; justify-content: flex-end">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px">
+<img src="assets/smoe-logo.png" alt="서울특별시교육청" style="height: 44px; width: auto" />
+<img src="assets/sumyeong-logo.svg" alt="수명중학교" style="height: 52px; width: auto" />
+</div>
+</div>
+</footer>
+</div>
+</div>`;
+  }
+}
+
+render(html`<${Main} />`, document.getElementById('app'));
+</script>
+</body>
+</html>
