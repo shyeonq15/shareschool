@@ -318,6 +318,22 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
   .source{display:none}
 }
 
+/* 휴대폰 세로: 완성 포스터를 3×2로 */
+@media (max-width:600px) and (orientation:portrait){
+  .rotate-hint{font-size:10px;white-space:nowrap}
+  html #scene2.done{grid-template-rows:auto auto 0 minmax(0,1fr) auto}
+  html #scene2.done .num{visibility:hidden}
+  html #scene2.done .slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:100%;min-height:0;gap:8px;margin-top:6px}
+  html #scene2.done .mini .no img{height:16px}
+  html #scene2.done .mini .kw{font-size:clamp(15px,4.6vw,21px)}
+  html #scene2.done .mini .kw small{font-size:.62em}
+  html #scene2.done .mini .main{font-size:clamp(11px,3.4vw,15px);line-height:1.45}
+  #scene2.ready .controls{gap:6px}
+  #scene2.ready .controls .btn,#scene2.ready .record{padding:6px 10px;font-size:13px}
+  .foot{gap:8px}.foot .logo{height:26px}.foot .logo-sen{height:18px}
+  .source{font-size:9px}
+}
+
 /* 움직임 줄이기 */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
