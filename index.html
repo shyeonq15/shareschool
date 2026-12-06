@@ -188,11 +188,11 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 #scene2.done .slots{height:auto;min-height:clamp(150px,34vh,420px);margin-bottom:auto}
 @media (orientation:portrait){#scene2.done .slots{min-height:clamp(200px,40vh,640px)}#scene2.done .mini .main{font-size:clamp(12px,2.7vw,24px)}#scene2.done .mini .kw{font-size:clamp(15px,3vw,30px)}}
 @media (max-height:500px) and (orientation:landscape){
-  #scene2.done{grid-template-rows:auto auto 0 minmax(0,1fr) auto}
-  #scene2.done .num{visibility:hidden}
-  #scene2.done .mini .kw{font-size:clamp(13px,4.4vh,20px)}
-  #scene2.done .mini .main{font-size:clamp(10px,3.3vh,14px);line-height:1.35;padding-top:3px}
-  #scene2.done .poster-head .bang .sprite{height:12vh}
+  html #scene2.done{grid-template-rows:auto auto 0 minmax(0,1fr) auto}
+  html #scene2.done .slots{height:100%;min-height:0}
+  html #scene2.done .num{visibility:hidden}
+  html #scene2.done .mini .kw{font-size:clamp(13px,4.4vh,20px)}
+  html #scene2.done .mini .main{font-size:clamp(10px,3.3vh,14px);line-height:1.35;padding-top:3px}
 }
 #scene2.done .slot.filled{justify-content:flex-start;padding:clamp(6px,1vmin,12px)}
 #scene2.done .mini{gap:clamp(4px,.8vh,8px)}
