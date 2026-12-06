@@ -182,6 +182,8 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .source{font-size:clamp(9px,1.45vmin,12px);opacity:.8;text-align:center;line-height:1.4;word-break:keep-all}
 
 /* 완성 */
+#scene2:not(.done) .slots{height:0;opacity:0;overflow:hidden;pointer-events:none}
+.slots{transition:height .8s ease,opacity .6s}
 #scene2.done{grid-template-rows:auto auto minmax(var(--doneField,90px),1fr) auto auto}
 #scene2.done .slots{height:auto;min-height:clamp(150px,34vh,420px);margin-bottom:auto}
 @media (orientation:portrait){#scene2.done .slots{min-height:clamp(160px,24vh,420px)}#scene2.done .mini .main{font-size:clamp(11px,2.3vw,20px)}#scene2.done .mini .kw{font-size:clamp(13px,2.8vw,26px)}}
@@ -189,7 +191,19 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 #scene2.done .mini{gap:clamp(4px,.8vh,8px)}
 #scene2.done .mini .main{display:block;font-size:clamp(11px,min(1.7vw,2.6vh),19px)}
 #scene2.done .hint{display:none}
-#scene2.done .controls{display:flex}
+#scene2.ready .controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.tb-right{display:flex;gap:8px;align-items:center}
+.timer{--bg:#fff;--s:3px;padding:4px 12px;font-weight:700;font-size:clamp(12px,2.2vmin,18px);white-space:nowrap}
+.timer b{display:inline-block;min-width:2.6em;text-align:right;color:var(--c6)}
+.record{--bg:#fff36b;--s:3px;padding:clamp(7px,1.4vmin,12px) clamp(12px,2.4vmin,22px);font-weight:700;font-size:clamp(12px,2.2vmin,19px);white-space:nowrap}
+.record:empty{display:none}
+.how-pop .dlg-head{background:var(--ink)}
+.how-pop .dlg-head img{height:clamp(36px,8vmin,64px)}
+.how{list-style:none;display:flex;flex-direction:column;gap:clamp(8px,1.8vmin,16px)}
+.how li{display:flex;gap:.7em;align-items:center;font-size:clamp(15px,2.9vmin,23px);line-height:1.45;word-break:keep-all}
+.how li b{flex:none;display:grid;place-items:center;width:1.8em;height:1.8em;background:var(--cc,#2f66d8);color:#fff;font-size:.9em}
+.how li:nth-child(1) b{background:var(--c1)}.how li:nth-child(2) b{background:var(--c2)}.how li:nth-child(3) b{background:var(--c4)}.how li:nth-child(4) b{background:var(--c6)}
+.how em{font-style:normal;font-weight:700;color:var(--c1)}
 #scene2.done .num{transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
 #scene2.done .progress{visibility:hidden}
 
@@ -197,7 +211,10 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .card-chip{--bg:var(--paper);position:absolute;z-index:6;padding:6px;touch-action:none;cursor:grab;animation:chipIn .4s cubic-bezier(.2,1.3,.4,1)}
 .card-chip.dragging{cursor:grabbing;z-index:20;transition:none!important;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.25))}
 .card-chip.returning{transition:left .45s cubic-bezier(.3,1.3,.5,1),top .45s cubic-bezier(.3,1.3,.5,1)}
-.card-chip.flying{transition:left .3s ease-out,top .3s ease-out,width .3s,height .3s}
+.card-chip.flying{transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1),width .6s,height .6s;cursor:default}
+.banner{--bg:#fff36b;--s:6px;position:absolute;left:50%;top:42%;z-index:26;transform:translate(-50%,-50%) scale(0);padding:clamp(12px,2.4vmin,24px) clamp(22px,4vmin,48px);font-weight:700;font-size:clamp(28px,8vmin,84px);white-space:nowrap;color:var(--ink);text-shadow:4px 4px 0 #fff;pointer-events:none;opacity:0}
+.banner.on{animation:banner 2.4s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes banner{0%{opacity:1;transform:translate(-50%,-50%) scale(0) rotate(-8deg)}18%{transform:translate(-50%,-50%) scale(1.12) rotate(3deg)}28%{transform:translate(-50%,-50%) scale(1) rotate(0)}80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
 .card-chip .mini .no{background:var(--cc)}
 .card-chip.shake{animation:shake .4s}
 @keyframes chipIn{from{transform:scale(.2)}to{transform:none}}
@@ -316,7 +333,7 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 <section class="scene" id="scene2" aria-label="생성형 AI 핵심 가이드 포스터">
   <div class="topbar">
     <span class="rotate-hint">📱↻ 가로로 보면 더 잘 보여요</span>
-    <span class="progress px" aria-live="polite"><b id="count">0</b> / 6</span>
+    <span class="tb-right"><span class="timer px">시간 <b id="timer">0.0</b>초</span><span class="progress px" aria-live="polite">찾은 친구 <b id="count">0</b> / 6</span></span>
   </div>
   <header class="poster-head">
     <div class="bang" aria-hidden="true"><img class="sprite" id="bangSprite" alt=""><span class="shade"></span></div>
@@ -326,10 +343,12 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
     </div>
   </header>
   <div class="field" id="field"></div>
+  <div class="banner px" id="banner" aria-live="polite">모두 찾았다!</div>
   <div class="slots" id="slots"></div>
   <footer class="bottom">
     <p class="hint" id="hint">돌아다니는 물음표 친구를 눌러 퀴즈를 풀어 보세요!</p>
     <div class="controls">
+      <span class="record px" id="record"></span>
       <button class="btn px" type="button" id="restart">처음부터 다시</button>
       <button class="btn px primary" type="button" id="save">💾 포스터 이미지로 저장</button>
     </div>
@@ -357,6 +376,22 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
         <button class="btn px primary" type="button" id="btnMore">더 알아보기 ▶</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 게임 설명 -->
+<div class="overlay how-pop" id="howPop">
+  <div class="dialog px" role="dialog" aria-modal="true" aria-labelledby="howLbl">
+    <div class="dlg-head"><img id="howSprite" alt=""><span class="lbl" id="howLbl"><span class="kwh">게임 방법</span></span></div>
+    <div class="dlg-body">
+      <ol class="how">
+        <li><b>1</b><span>돌아다니는 <em>물음표 친구</em>를 눌러요.</span></li>
+        <li><b>2</b><span>키워드에 맞는 내용을 골라요. 맞히면 진짜 번호로 <em>변신!</em></span></li>
+        <li><b>3</b><span><em>가짜 물음표</em>도 숨어 있어요. 진짜 6명을 모두 찾아요.</span></li>
+        <li><b>4</b><span>다 찾으면 <em>포스터</em>가 완성돼요. 몇 초 만에 찾을 수 있을까요?</span></li>
+      </ol>
+    </div>
+    <div class="dlg-foot"><span class="tap-hint">시작을 누르면 시간을 재요!</span><div class="dlg-btns"><button class="btn px primary" type="button" id="howStart">시작! ▶</button></div></div>
   </div>
 </div>
 
@@ -596,8 +631,9 @@ function buildScene2(){
     const others=shuffle(CARDS.map((_,j)=>j).filter(j=>j!==i)).slice(0,2);
     return {state:'idle',step:1,chip:null,solved:false,opts:shuffle([i,...others]),wrong:[]};
   });
-  st.placed=0; st.done=false; st.posterBlob=null; st.posterURL='';
-  scene2.classList.remove('done');
+  clearInterval(st.timerId); $('#timer').textContent='0.0'; $('#record').textContent='';
+  st.found=0; st.done=false; st.posterBlob=null; st.posterURL='';
+  scene2.classList.remove('done','ready'); $('#banner').classList.remove('on');
   $('#count').textContent='0';
   $('#hint').textContent='돌아다니는 물음표 친구를 눌러 퀴즈를 풀어 보세요! (가짜 물음표도 섞여 있어요)';
   setBubble(BUBBLES[0]); $('.bubble').classList.remove('final');
@@ -689,9 +725,31 @@ async function startScene2(){
   layoutChars(true);
   st.all.forEach(c=>{c.el.style.visibility='hidden';});
   await wait(900);
+  $('#howPop').classList.add('on');
+  setTimeout(()=>$('#howStart').focus({preventScroll:true}),60);
+}
+async function startGame(){
+  if(!$('#howPop').classList.contains('on')) return;
+  $('#howPop').classList.remove('on');
+  audio();
   for(const c of shuffle(st.all)){ c.el.style.visibility=''; c.el.classList.add('appear'); setTimeout(()=>c.el.classList.remove('appear'),720); await wait(110); }
   cancelAnimationFrame(st.raf); last=0; st.raf=requestAnimationFrame(tick);
   startBubbles();
+  startTimer();
+}
+$('#howStart').addEventListener('click',startGame);
+$('#howSprite').src=URL_['?'];
+
+/* 걸린 시간 */
+function startTimer(){
+  clearInterval(st.timerId); st.t0=performance.now(); st.time=0;
+  st.timerId=setInterval(()=>{ $('#timer').textContent=((performance.now()-st.t0)/1000).toFixed(1); },100);
+}
+function stopTimer(){
+  clearInterval(st.timerId);
+  st.time=(performance.now()-st.t0)/1000;
+  $('#timer').textContent=st.time.toFixed(1);
+  return st.time;
 }
 
 /* 말풍선 */
@@ -752,10 +810,12 @@ $('#quiz').addEventListener('click',e=>{
   const i=openIdx, card=st.cards[i], j=+o.dataset.j;
   if(j!==i){
     o.classList.add('wrong'); o.disabled=true; card.wrong.push(j);
-    $('#quizMsg').textContent='앗, 다시 생각해 봐요!';
+    $('#quizMsg').textContent='앗, 다시 생각해 봐요!'; tone(196,0,.18,'square',.05);
     return;
   }
   o.classList.add('right'); card.solved=true; $('#quizMsg').textContent='';
+  st.found++; $('#count').textContent=st.found;
+  if(st.found===6) stopTimer(); tone(784,0,.1); tone(1047,.1,.22);
   document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
   // 물음표 → 진짜 번호로 변신
   const c=st.chars[i], sp=c.el.querySelector('.sprite');
@@ -778,101 +838,21 @@ $('#dlgClose').addEventListener('click',closeCard);
 pop.addEventListener('click',e=>{ if(e.target===pop) closeCard(); });
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
-  if($('#savePop').classList.contains('on')) closeSave(); else if(pop.classList.contains('on')) closeCard();
+  if($('#howPop').classList.contains('on')) startGame(); else if($('#savePop').classList.contains('on')) closeSave(); else if(pop.classList.contains('on')) closeCard();
 });
 function closeCard(){
   if(openIdx<0) return;
   const i=openIdx, card=st.cards[i];
   pop.classList.remove('on'); openIdx=-1;
-  if(card.state==='opened'){
-    if(card.solved){ card.state='pending'; makeChip(i); }
-    else { card.state='idle'; const c=st.chars[i]; c.stopped=false; c.el.classList.remove('stopped'); }
+  if(!st.done){ const c=st.chars[i]; c.stopped=false; c.el.classList.remove('stopped'); }
+  if(card.state==='opened') card.state = card.solved ? 'found' : 'idle';
+  if(!st.done){
+    $('#hint').textContent = st.found===6 ? '' : st.found ? `정답! 남은 진짜 물음표 친구 ${6-st.found}명을 찾아보세요.` : $('#hint').textContent;
+    if(st.found===6){ st.done=true; setTimeout(complete,350); }
   }
   if(lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll:true});
 }
 
-/* ───────── 작은 카드 끌어 옮기기 (Pointer Events) ───────── */
-function makeChip(i){
-  const c=st.chars[i], card=st.cards[i];
-  c.el.classList.add('waiting');
-  const chip=document.createElement('div');
-  chip.className='card-chip px'; chip.dataset.i=i; chip.tabIndex=0;
-  chip.setAttribute('role','button');
-  chip.setAttribute('aria-label',`${i+1}번 작은 카드: ${CARDS[i].kw}. 끌어서 ${i+1}번 칸에 놓아요`);
-  chip.innerHTML=miniHTML(i,false);
-  const sr=scene2.getBoundingClientRect(), slotW=slotsEl.children[0].getBoundingClientRect().width;
-  const w=Math.max(84,Math.min(slotW*.9,170));
-  chip.style.width=w+'px';
-  scene2.appendChild(chip);
-  const ch=chip.offsetHeight, cr=c.el.getBoundingClientRect(), fr=field.getBoundingClientRect();
-  let x=cr.left+cr.width/2-w/2-sr.left, y=cr.top-ch-8-sr.top;
-  if(y < fr.top-sr.top) y=cr.bottom+4-sr.top;
-  x=Math.min(Math.max(fr.left-sr.left,x),fr.right-sr.left-w);
-  y=Math.min(Math.max(fr.top-sr.top-10,y),fr.bottom-sr.top-ch);
-  card.home={fx:x/sr.width, fy:y/sr.height};
-  setChipPos(chip,x,y);
-  card.chip=chip;
-  $('#hint').textContent='작은 카드를 끌어서 같은 번호 칸에 놓아요!';
-  bindDrag(chip,i);
-}
-const setChipPos=(el,x,y)=>{ el.style.left=x+'px'; el.style.top=y+'px'; };
-function homeXY(i){ const sr=scene2.getBoundingClientRect(), h=st.cards[i].home; return [h.fx*sr.width,h.fy*sr.height]; }
-
-function bindDrag(chip,i){
-  let sx=0,sy=0,ox=0,oy=0,drag=false,id=null;
-  chip.addEventListener('pointerdown',e=>{
-    if(id!==null) return;
-    id=e.pointerId; chip.setPointerCapture(id);
-    sx=e.clientX; sy=e.clientY; ox=parseFloat(chip.style.left); oy=parseFloat(chip.style.top); drag=false;
-    chip.classList.remove('returning','shake');
-  });
-  chip.addEventListener('pointermove',e=>{
-    if(e.pointerId!==id) return;
-    const dx=e.clientX-sx, dy=e.clientY-sy;
-    if(!drag && Math.hypot(dx,dy)>6){ drag=true; chip.classList.add('dragging'); }
-    if(drag){ setChipPos(chip,ox+dx,oy+dy); highlightSlot(e.clientX,e.clientY); }
-  });
-  const end=e=>{
-    if(e.pointerId!==id) return;
-    id=null; chip.classList.remove('dragging');
-    if(!drag){ if(e.type==='pointerup') openCard(i); return; }
-    const s=slotAt(e.clientX,e.clientY); highlightSlot(-1,-1);
-    if(s && +s.dataset.i===i && e.type==='pointerup') placeCard(i,s);
-    else bounceBack(chip,i,!!s);
-  };
-  chip.addEventListener('pointerup',end);
-  chip.addEventListener('pointercancel',end);
-  chip.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); placeCard(i,slotsEl.children[i]); } });
-}
-function slotAt(x,y){
-  return [...slotsEl.children].find(s=>{ const r=s.getBoundingClientRect(); return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; });
-}
-function highlightSlot(x,y){ const s=slotAt(x,y); [...slotsEl.children].forEach(n=>n.classList.toggle('over',n===s && !n.classList.contains('filled'))); }
-function bounceBack(chip,i,wrong){
-  const go=()=>{ chip.classList.add('returning'); const [x,y]=homeXY(i); setChipPos(chip,x,y); setTimeout(()=>chip.classList.remove('returning'),500); };
-  if(wrong && !reduced){ chip.classList.add('shake'); setTimeout(()=>{chip.classList.remove('shake');go();},400); }
-  else go();
-}
-function placeCard(i,slot){
-  const card=st.cards[i], chip=card.chip, sr=scene2.getBoundingClientRect(), r=slot.getBoundingClientRect();
-  card.state='placed';
-  chip.classList.add('flying');
-  setChipPos(chip,r.left-sr.left,r.top-sr.top); chip.style.width=r.width+'px'; chip.style.height=r.height+'px';
-  setTimeout(()=>{
-    chip.remove(); card.chip=null;
-    slot.classList.add('filled'); slot.innerHTML=miniHTML(i,true);
-    slot.setAttribute('role','button'); slot.tabIndex=0;
-    slot.setAttribute('aria-label',`${i+1}번 카드: ${CARDS[i].kw}. 눌러서 자세히 보기`);
-    slot.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCard(i); } });
-    sparkle(slot);
-    st.placed++; $('#count').textContent=st.placed;
-    const c=st.chars[i]; c.stopped=false; c.el.classList.remove('stopped','waiting'); c.el.classList.add('cheer');
-    setTimeout(()=>c.el.classList.remove('cheer'),1400);
-    const left=st.cards.filter(x=>x.state==='pending').length;
-    $('#hint').textContent = st.placed===6 ? '' : left ? '작은 카드를 끌어서 같은 번호 칸에 놓아요!' : `딱 맞았어요! 남은 진짜 물음표 친구 ${6-st.placed}명을 찾아 퀴즈를 풀어 보세요.`;
-    if(st.placed===6) setTimeout(complete,500);
-  }, reduced?20:300);
-}
 function sparkle(slot){
   slot.classList.remove('flash'); void slot.offsetWidth; slot.classList.add('flash');
   if(reduced) return;
@@ -887,24 +867,73 @@ function sparkle(slot){
   }
 }
 
-/* ───────── 포스터 완성 ───────── */
-function complete(){
-  st.done=true;
-  const {ch}=charSize();
-  scene2.style.setProperty('--doneField',Math.round(ch+8)+'px');
-  scene2.classList.add('done');
+/* ───────── 소리 (8비트 효과음) ───────── */
+let actx=null;
+function audio(){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); return actx; }catch(e){ return null; }
+}
+document.addEventListener('pointerdown',()=>audio(),{once:true});
+function tone(f,t0,d,type='square',vol=.07){
+  const a=audio(); if(!a) return;
+  try{ const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+t0;
+    o.type=type; o.frequency.value=f; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+.02); }catch(e){}
+}
+function fanfare(){
+  [[523,0,.12],[659,.13,.12],[784,.26,.12],[1047,.39,.32],[784,.78,.12],[1047,.91,.7]].forEach(([f,t,d])=>{ tone(f,t,d); tone(f/2,t,d,'triangle',.06); });
+}
+
+/* ───────── 포스터 완성: 팡파레 → 순서대로 이동 ───────── */
+async function complete(){
   clearInterval(st.bubbleTimer);
-  setBubble(FINAL_BUBBLE); $('.bubble').classList.add('final');
-  const gather=()=>{
-    const fr=field.getBoundingClientRect(); const {cw,ch:h}=charSize();
-    [...slotsEl.children].forEach((s,i)=>{ const r=s.getBoundingClientRect(), c=st.chars[i];
-      c.x=r.left-fr.left+r.width/2-cw/2; c.y=Math.max(0,fr.height-h); c.el.querySelector('.sprite').style.transform=''; place(c); });
-  };
+  setBubble('6명을 모두 찾았어요! 1번부터 순서대로 모여라~');
+  fanfare(); confetti();
+  const bn=$('#banner'); bn.textContent=`모두 찾았다! ${st.time.toFixed(1)}초`; bn.classList.remove('on'); void bn.offsetWidth; bn.classList.add('on');
   st.decoys.forEach(c=>{ c.gone=true; c.el.classList.add('bye'); setTimeout(()=>c.el.style.display='none',700); });
-  gather(); setTimeout(gather,850);
+  st.chars.forEach(c=>{ c.stopped=true; c.el.classList.remove('stopped'); c.el.querySelector('.sprite').style.transform=''; });
+  await wait(1600);
+  const {ch}=charSize();
+  scene2.style.setProperty('--doneField',Math.round(Math.max(ch,st.chars[0].el.offsetHeight)+12)+'px');
+  scene2.classList.add('done');
+  await wait(850);
+  // 모두 아래쪽에 줄 서기
+  { const {cw,ch:h,fw,fh}=charSize(); st.chars.forEach(c=>{ c.x=Math.min(Math.max(0,c.x),fw-cw); c.y=Math.max(0,fh-c.el.offsetHeight-4); place(c); }); }
+  await wait(500);
+  for(let i=0;i<6;i++){ await flyToSlot(i); await wait(reduced?0:220); }
+  await wait(400);
+  setBubble(FINAL_BUBBLE); $('.bubble').classList.add('final');
+  $('#record').textContent=`내 기록 ${st.time.toFixed(1)}초`;
+  scene2.classList.add('ready');
+  requestAnimationFrame(()=>st.chars.forEach((c,i)=>{ [c.x,c.y]=slotSpot(i); place(c); }));
   confetti();
-  setTimeout(()=>$('#save').focus({preventScroll:true}),900);
+  setTimeout(()=>$('#save').focus({preventScroll:true}),300);
   prepPoster();
+}
+function slotSpot(i){
+  const fr=field.getBoundingClientRect(), r=slotsEl.children[i].getBoundingClientRect(), {cw}=charSize();
+  return [r.left-fr.left+r.width/2-cw/2, Math.max(0,fr.height-st.chars[i].el.offsetHeight-4)];
+}
+async function flyToSlot(i){
+  const c=st.chars[i], slot=slotsEl.children[i], card=st.cards[i];
+  const sr=scene2.getBoundingClientRect(), cr=c.el.getBoundingClientRect(), r=slot.getBoundingClientRect();
+  const chip=document.createElement('div');
+  chip.className='card-chip px'; chip.innerHTML=miniHTML(i,false);
+  const w=Math.min(r.width,170); chip.style.width=w+'px';
+  scene2.appendChild(chip);
+  chip.style.left=(cr.left-sr.left+cr.width/2-w/2)+'px'; chip.style.top=(cr.top-sr.top-chip.offsetHeight-6)+'px';
+  [c.x,c.y]=slotSpot(i); place(c);
+  await wait(250);
+  chip.classList.add('flying');
+  chip.style.left=(r.left-sr.left)+'px'; chip.style.top=(r.top-sr.top)+'px'; chip.style.width=r.width+'px'; chip.style.height=r.height+'px';
+  await wait(620);
+  chip.remove();
+  card.state='placed';
+  slot.classList.add('filled'); slot.innerHTML=miniHTML(i,true);
+  slot.setAttribute('role','button'); slot.tabIndex=0;
+  slot.setAttribute('aria-label',`${i+1}번 카드: ${CARDS[i].kw}. 눌러서 자세히 보기`);
+  slot.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCard(i); } });
+  sparkle(slot); tone([523,587,659,698,784,880][i],0,.16);
+  c.el.classList.add('cheer'); setTimeout(()=>c.el.classList.remove('cheer'),1400);
 }
 
 /* 꽃가루 */
@@ -925,8 +954,8 @@ function confetti(){
 
 /* 처음부터 다시 */
 $('#restart').addEventListener('click',()=>{
-  cancelAnimationFrame(st.raf); clearInterval(st.bubbleTimer); clearTimeout(typingTimer);
-  scene2.classList.remove('on','done');
+  cancelAnimationFrame(st.raf); clearInterval(st.bubbleTimer); clearTimeout(typingTimer); clearInterval(st.timerId);
+  scene2.classList.remove('on','done','ready');
   setTimeout(startScene1,300);
 });
 
@@ -1044,10 +1073,9 @@ $('#savePop').addEventListener('click',e=>{ if(e.target.id==='savePop') closeSav
 /* 화면 크기·방향 바뀔 때 */
 addEventListener('resize',()=>{
   if(!scene2.classList.contains('on')) return;
-  if(st.done){ const {ch}=charSize(); scene2.style.setProperty('--doneField',Math.round(ch+8)+'px'); requestAnimationFrame(()=>{ const fr=field.getBoundingClientRect(),{cw,ch:h}=charSize();
-    [...slotsEl.children].forEach((s,i)=>{const r=s.getBoundingClientRect(),c=st.chars[i]; c.x=r.left-fr.left+r.width/2-cw/2; c.y=Math.max(0,fr.height-h); place(c);}); }); }
+  if(scene2.classList.contains('done')){ const {ch}=charSize(); scene2.style.setProperty('--doneField',Math.round(ch+8)+'px'); requestAnimationFrame(()=>{ const fr=field.getBoundingClientRect(),{cw,ch:h}=charSize();
+    st.chars.forEach((c,i)=>{ if(st.cards[i].state==='placed'){ [c.x,c.y]=slotSpot(i); place(c); } }); }); }
   else layoutChars(false);
-  st.cards.forEach((c,i)=>{ if(c.chip){ const [x,y]=homeXY(i); setChipPos(c.chip,x,y); } });
 });
 rmq.addEventListener?.('change',e=>{ reduced=e.matches; if(scene2.classList.contains('on')&&!st.done) layoutChars(reduced); });
 
