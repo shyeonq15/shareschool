@@ -131,17 +131,17 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .progress b{color:var(--c1)}
 .poster-head{display:flex;align-items:center;gap:clamp(10px,2.5vw,32px);min-height:0}
 .bang{display:flex;flex-direction:column;align-items:center;flex:none;opacity:0}
-.bang .sprite{height:clamp(64px,19vmin,180px);width:auto}
+.bang .sprite{height:clamp(70px,21vmin,200px);width:auto}
 .on .bang{opacity:1}
 .on .bang .sprite{animation:popIn .9s cubic-bezier(.2,.9,.3,1.2) both, hop 1.2s ease-in-out .9s infinite}
 .on .bang .shade{animation:shadePulse 1.2s ease-in-out .9s infinite}
-.head-text{min-width:0;display:flex;flex-direction:column;gap:clamp(6px,1.6vh,16px);align-items:flex-start}
-.title{font-weight:700;font-size:clamp(17px,4.3vmin,44px);line-height:1.2;text-shadow:3px 3px 0 #fff;word-break:keep-all}
+.head-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(6px,1.6vh,16px);align-items:flex-start}
+.title{font-weight:700;font-size:clamp(21px,6vmin,64px);line-height:1.2;text-shadow:3px 3px 0 #fff;word-break:keep-all}
 .bubble-wrap{position:relative;padding-left:calc(var(--px)*4)}
 .bubble-tail{position:absolute;left:0;top:50%;width:calc(var(--px)*5);height:calc(var(--px)*4);transform:translateY(-50%);background:var(--line);
   clip-path:polygon(0 50%,25% 25%,100% 0,100% 100%,25% 75%)}
 .bubble-tail::after{content:"";position:absolute;inset:var(--px) 0 var(--px) calc(var(--px)*1.5);background:#fff;clip-path:polygon(0 50%,100% 0,100% 100%)}
-.bubble{--bg:#fff;padding:clamp(6px,1.4vmin,14px) clamp(12px,2.4vmin,24px);font-size:clamp(13px,2.7vmin,26px);line-height:1.35;word-break:keep-all;min-height:2.2em;display:flex;align-items:center}
+.bubble{--bg:#fff;padding:clamp(8px,1.6vmin,16px) clamp(14px,2.6vmin,26px);font-size:clamp(16px,3.7vmin,36px);line-height:1.35;word-break:keep-all;min-height:3.3em;display:flex;align-items:center}
 .bubble .txt{transition:opacity .35s}
 .bubble.final{--bg:#fff6b8}
 
@@ -272,8 +272,8 @@ button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 /* 낮은 화면(가로 휴대폰 등) */
 @media (max-height:500px) and (orientation:landscape){
   .bang .sprite{height:clamp(50px,16vh,110px)}
-  .title{font-size:clamp(15px,4.6vh,30px)}
-  .bubble{font-size:clamp(12px,3.3vh,20px);padding:4px 10px}
+  .title{font-size:clamp(17px,5.6vh,34px)}
+  .bubble{font-size:clamp(13px,4vh,22px);padding:4px 10px}
   .slots{height:clamp(54px,18vh,100px)}
   .source{display:none}
 }
